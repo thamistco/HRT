@@ -7,7 +7,7 @@ const { useState, useEffect, useRef } = React;
 // this tool cites in the UI. Bump TOOL_VERSION and CONTENT_REVIEWED
 // together whenever clinical copy changes.
 // ══════════════════════════════════════════════════════════════
-const TOOL_VERSION = "2.9.2";
+const TOOL_VERSION = "2.9.3";
 const CONTENT_REVIEWED = "11 November 2026";
 // Feedback is sent via EmailJS (see FeedbackScreen below) so the destination
 // address itself lives only in the EmailJS template config, never in this
@@ -1150,7 +1150,7 @@ function Sources() {
     ["NICE NG23 — Menopause: identification and management (updated 15 April 2026)", "https://www.nice.org.uk/guidance/ng23"],
     ["NICE NG23 rec. 1.8.4 (amended Apr 2026) & 1.8.5 (new, Apr 2026) — unscheduled bleeding on systemic HRT", "https://www.nice.org.uk/guidance/ng23"],
     ["NICE HRT discussion aid for shared decisions", "https://www.nice.org.uk/guidance/ng23/resources/incidence-of-medical-conditions-with-and-without-hrt-a-discussion-aid-pdf-13553199901"],
-    ["NICE CKS Menopause: HRT", "https://cks.nice.org.uk/topics/menopause/"],
+    ["NICE CKS Menopause: HRT (last revised May 2026)", "https://cks.nice.org.uk/topics/menopause/"],
     ["NICE NG12 — Suspected Cancer: Recognition and Referral", "https://www.nice.org.uk/guidance/ng12"],
     ["NICE TA1143 — Fezolinetant for moderate to severe vasomotor symptoms (2026)", "https://www.nice.org.uk/guidance/ta1143"],
     ["Lynkuet (elinzanetant) Summary of Product Characteristics (emc)", "https://www.medicines.org.uk/emc/product/101980/smpc"],
@@ -1159,7 +1159,7 @@ function Sources() {
     ["BMS Tools for Clinicians (full library)", "https://thebms.org.uk/publications/tools-for-clinicians/"],
     ["BMS Menopause Practice Standards (June 2026)", "https://thebms.org.uk/wp-content/uploads/2026/06/NEW-BMS-Menopause-Practice-Standards-JUNE2026-B.pdf"],
     ["BMS — Progestogens and endometrial protection, reviewed May 2026", "https://thebms.org.uk/wp-content/uploads/2026/05/14-NEW-BMS-TfC-Progestogens-and-endometrial-protection-MAY2026-A.pdf"],
-    ["BMS — Management of Unscheduled Bleeding on HRT, May 2026, amended September 2026", "https://thebms.org.uk/wp-content/uploads/2026/09/01-NEW-BMS-GUIDELINE-Management-of-unscheduled-bleeding-HRT-SEPT2026-A.pdf"],
+    ["BMS — Management of Unscheduled Bleeding on HRT, May 2026, amended September 2026", "https://thebms.org.uk/wp-content/uploads/2026/11/01-NEW-BMS-GUIDELINE-Management-of-unscheduled-bleeding-HRT-SEPT2026-C.pdf"],
     ["BMS Consensus Statement — Non-hormonal-based treatments for menopausal symptoms, July 2026", "https://thebms.org.uk/wp-content/uploads/2026/08/04-BMS-ConsensusStatement-Non-hormonal-based-treatments-for-menopausal-symptoms-JULY2026-D.pdf"],
     ["BMS Consensus Statement — Genitourinary Syndrome of Menopause (GSM), November 2025", "https://thebms.org.uk/wp-content/uploads/2025/11/09-NEW-BMS-ConsensusStatement-Genitourinary-Syndrome-of-Menopause-GSM-NOV2025-B.pdf"],
     ["BMS — Management of menopause for women with CVD, June 2026", "https://thebms.org.uk/wp-content/uploads/2026/06/22-NEW-BMS-TfC-Management-of-menopause-for-women-with-CVD-JUNE2026-A.pdf"],

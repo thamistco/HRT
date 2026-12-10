@@ -7,8 +7,8 @@ const { useState, useEffect, useRef } = React;
 // this tool cites in the UI. Bump TOOL_VERSION and CONTENT_REVIEWED
 // together whenever clinical copy changes.
 // ══════════════════════════════════════════════════════════════
-const TOOL_VERSION = "2.9.3";
-const CONTENT_REVIEWED = "11 November 2026";
+const TOOL_VERSION = "2.10.0";
+const CONTENT_REVIEWED = "10 December 2026";
 // Feedback is sent via EmailJS (see FeedbackScreen below) so the destination
 // address itself lives only in the EmailJS template config, never in this
 // source or in anything a visitor's browser downloads.
@@ -543,7 +543,7 @@ function rankOptions(a) {
       score: 72,
       why: ["You're under 50, low-risk, and still need contraception, one pill can cover both jobs"],
       how: "Instead of HRT plus separate contraception, a combined pill treats flushes, sweats and irregular bleeding while preventing pregnancy. Never taken alongside HRT; it's one or the other, with a switch to HRT at 50.",
-      brands: ["Any suitable combined pill after the standard safety checks; Qlaira® and Zoely® contain body-identical estradiol rather than ethinylestradiol. Zoely® must not be used by anyone who has, or has had, a meningioma (FSRH CEU Statement, April 2023, nomegestrol acetate)"],
+      brands: ["Any suitable combined pill after the standard safety checks; Qlaira® and Zoely® contain body-identical estradiol rather than ethinylestradiol. Zoely® must not be used by anyone who has, or has had, a meningioma (FSRH CEU Statement, April 2023, nomegestrol acetate). MHRA (December 2026) gives the same advice for combined pills containing desogestrel, such as Marvelon®, Mercilon® and Gedarel®"],
       pros: ["One product, two jobs", "Regulates erratic perimenopausal bleeding", "Protects bone like HRT does"],
       cons: ["Stricter safety rules than HRT, migraine with aura, smoking, BMI and blood pressure all matter more", "Must stop at 50 and switch", "Slightly less favourable blood-pressure effect than HRT"],
     });
@@ -920,7 +920,7 @@ function MethodCard({ opt, tier, contraNote }) {
           {sec("Drawbacks", opt.cons)}
           {contraNote && opt.id !== "ius" && opt.id !== "coc" && (
             <div style={{ marginTop: 12, fontFamily: sans, fontSize: 13, color: C.sandTx, background: C.sandBg, border: `1px solid ${C.sandLn}`, borderRadius: 12, padding: "9px 12px", lineHeight: 1.45 }}>
-              This option doesn't include contraception, you'd add a separate method (e.g. the mini-pill, condoms, or a coil).
+              This option doesn't include contraception, you'd add a separate method (e.g. the mini-pill, condoms, or a coil). If you have ever had a meningioma, tell your prescriber: MHRA advises against desogestrel mini-pills and the etonogestrel implant in that case.
             </div>
           )}
         </div>
@@ -1162,6 +1162,7 @@ function Sources() {
     ["BMS — Management of Unscheduled Bleeding on HRT, May 2026, amended September 2026", "https://thebms.org.uk/wp-content/uploads/2026/11/01-NEW-BMS-GUIDELINE-Management-of-unscheduled-bleeding-HRT-SEPT2026-C.pdf"],
     ["BMS Consensus Statement — Non-hormonal-based treatments for menopausal symptoms, July 2026", "https://thebms.org.uk/wp-content/uploads/2026/08/04-BMS-ConsensusStatement-Non-hormonal-based-treatments-for-menopausal-symptoms-JULY2026-D.pdf"],
     ["BMS Consensus Statement — Genitourinary Syndrome of Menopause (GSM), November 2025", "https://thebms.org.uk/wp-content/uploads/2025/11/09-NEW-BMS-ConsensusStatement-Genitourinary-Syndrome-of-Menopause-GSM-NOV2025-B.pdf"],
+    ["MHRA Drug Safety Update, December 2026: progestogen containing medicines and a small increased risk of meningioma", "https://www.gov.uk/drug-safety-update/progestogen-containing-medicines-be-aware-of-a-small-increased-risk-of-meningioma-with-certain-products"],
     ["BMS — Management of menopause for women with CVD, June 2026", "https://thebms.org.uk/wp-content/uploads/2026/06/22-NEW-BMS-TfC-Management-of-menopause-for-women-with-CVD-JUNE2026-A.pdf"],
     ["CoSRH (formerly FSRH) — Contraception for Women Aged Over 40 Years", "https://www.cosrh.org/Common/Uploaded%20files/documents/fsrh-guideline-contraception-for-women-aged-over-40-years.pdf"],
     ["NHS SPS medicines supply tracker", "https://www.sps.nhs.uk/category/medicines-tools/medicines-supply/"],
@@ -1933,7 +1934,7 @@ function SystemicOutcome({ a, onFeedback }) {
   const specialist = [];
   if ((a.risk || []).includes("pvte")) specialist.push("A previous provoked clot: guidance treats factors predisposing to clots as a caution: skin-route oestrogen only, with a haematology opinion before starting as the careful path.");
   if ((a.risk || []).includes("fvte")) specialist.push("A family history of clots: skin route only, and consider a haematology assessment first if the history is strong (a first-degree relative, or clots at a young age).");
-  if ((a.risk || []).includes("cvd")) specialist.push("A past heart attack or stroke, even fully recovered: specialist input first; if HRT is used it's low-dose skin-route, with risk factors optimised.");
+  if ((a.risk || []).includes("cvd")) specialist.push("A past heart attack or stroke, even fully recovered: BMS guidance treats known heart or circulation disease as a higher-risk group for HRT, so non-hormonal treatment is usually tried first. Any HRT decision is made with a specialist after a full discussion of risks and benefits; after a stroke the cause matters, and some people are advised to avoid HRT. If HRT is used, it's low-dose skin-route oestrogen with micronised progesterone or another non-androgenic progestogen, with risk factors such as blood pressure and cholesterol optimised.");
 
   // ── Scan-first summary fields ──
   const bestRoute = top[0]

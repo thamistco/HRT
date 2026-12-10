@@ -80,6 +80,16 @@ test("combined pill alternative only offered when perimenopausal, under 50, low-
   assert.equal(findOpt(hasRisk, "coc"), undefined, "should not be offered with a risk flag present");
 });
 
+// MHRA Drug Safety Update, December 2026: desogestrel joins nomegestrol
+// (Zoely) as contraindicated with a meningioma history. Guard against the
+// caveat being dropped in a future copy edit.
+test("combined pill option carries the meningioma caveat for Zoely and desogestrel pills", () => {
+  const r = rankOptions(baseAnswers({ timing: "peri", age: "45to49", risk: [], contraception: "yes", uterus: "intact" }));
+  const brands = findOpt(r, "coc").brands.join(" ");
+  assert.match(brands, /Zoely®[^.]*meningioma/);
+  assert.match(brands, /desogestrel/);
+});
+
 test("tibolone is only offered post-menopause, or 55+ without a uterus", () => {
   const postMeno = rankOptions(baseAnswers({ timing: "post", age: "55to59", uterus: "intact" }));
   assert.ok(findOpt(postMeno, "tibolone"), "expected tibolone post-menopause");
